@@ -1,0 +1,38 @@
+plugins {
+    id("java")
+    id("io.openliberty.tools.gradle.Liberty") version "3.9.6"
+    id("war")
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation('org.junit.jupiter:junit-jupiter')
+    providedCompile("jakarta.platform:jakarta.jakartaee-api:10.0.0")
+    providedCompile("org.eclipse.persistence:org.eclipse.persistence.jpa:4.0.4")
+    implementation('io.jsonwebtoken:jjwt-api:0.13.0')
+    runtimeOnly('io.jsonwebtoken:jjwt-impl:0.13.0')
+    runtimeOnly('io.jsonwebtoken:jjwt-jackson:0.13.0')
+    implementation 'org.mindrot:jbcrypt:0.4'
+    compileOnly('org.projectlombok:lombok:1.18.30')
+    annotationProcessor('org.projectlombok:lombok:1.18.30')
+    runtimeOnly('org.postgresql:postgresql:42.7.1')
+}
+
+test {
+    useJUnitPlatform()
+}
+
+task copyPostgresDriver(type: Copy) {
+    from configurations.runtimeClasspath
+    include 'postgresql-*.jar'
+    into layout.buildDirectory.dir("drivers")
+}
+
+build.dependsOn copyPostgresDriver

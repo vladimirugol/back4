@@ -1,0 +1,11 @@
+Dockerfile
+docker-compose.yml
+server.xml
+settings.gradle
+.dockerignore
+gradlew.bat
+gradlew
+build
+.gradle
+.idea
+gradle
